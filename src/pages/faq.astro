@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import BookBand from '../components/BookBand.astro';
+import { faqs } from '../data/faq';
+import { disclaimerAr } from '../data/site';
+import { getArticles } from '../lib/articles';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'أسئلة شائعة', path: '/faq/' },
+];
+
+const liveArticles = (await getArticles()).map((a) => a.id);
+
+const title = 'أسئلة شائعة عن الحمل والولادة وأمراض النساء';
+const description =
+  'إجابات د. صبرين بدر الديب على أسئلة بتتكرر: طبيعي ولا قيصري، الورم الليفي، تكيس المبايض، حمض الفوليك، والعلامات اللي ماينفعش تتجاهليها في الحمل.';
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webPageSchema(Astro.site!, { path: '/faq/', name: title, description }),
+    faqSchema(faqs),
+    breadcrumbSchema(Astro.site!, crumbs),
+  ]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>أسئلة شائعة</h1>
+      <p class="lead">أسئلة بتتكرر في العيادة عن الحمل والولادة وأمراض النساء، وإجاباتها باختصار.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container narrow">
+      <FaqList items={faqs} linkArticles liveArticles={liveArticles} />
+      <p class="note">{disclaimerAr}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <BookBand heading="عندك سؤال تاني؟" text="كل حالة ليها ظروفها. احجزي زيارة واسألي د. صبرين عن حالتك." />
+    </div>
+  </section>
+</Base>

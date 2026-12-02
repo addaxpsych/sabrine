@@ -1,0 +1,26 @@
+{
+  "name": "dr-sabrin-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Dr. Sabrin Badr Aldeeb, Consultant of Obstetrics & Gynecology, 15th of May City, Cairo.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs",
+    "deploy": "npm run build && npm run check && wrangler pages deploy dist --project-name dr-sabrin --branch main"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/alexandria": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

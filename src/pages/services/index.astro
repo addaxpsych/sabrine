@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import BookBand from '../../components/BookBand.astro';
+import { services } from '../../data/services';
+import { site } from '../../data/site';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'الخدمات', path: '/services/' },
+];
+
+const title = 'خدمات عيادة النساء والتوليد في مدينة 15 مايو';
+const description =
+  'خدمات عيادة د. صبرين بدر الديب في مدينة 15 مايو: متابعة الحمل والسونار، الولادة الطبيعية والقيصرية، أمراض النساء، تأخر الإنجاب، وجراحات النساء.';
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webPageSchema(Astro.site!, { path: '/services/', name: title, description, type: 'CollectionPage' }),
+    breadcrumbSchema(Astro.site!, crumbs),
+  ]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>خدمات عيادة {site.nameAr}</h1>
+      <p class="lead">
+        صحة الست محتاجة متابعة واهتمام في كل مرحلة، من مشاكل وأمراض النساء، لمتابعة الحمل والولادة،
+        وتأخر الإنجاب، وحتى الحالات اللي بتحتاج تدخل جراحي. د. صبرين بدر الديب، {site.titleAr}، بتقدم
+        رعاية متخصصة ومتابعة تناسب احتياجات كل حالة.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+        {services.map((service) => <ServiceCard service={service} level="h2" />)}
+      </div>
+      <div class="section__foot">
+        <BookBand />
+      </div>
+    </div>
+  </section>
+</Base>

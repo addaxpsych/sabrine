@@ -1,0 +1,361 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+import clinicBg from '../assets/backgrounds/clinic-soft.jpg';
+import cutout from '../assets/doctor/dr-sabrin-badr-aldeeb-cutout.png';
+import seated from '../assets/doctor/dr-sabrin-badr-aldeeb-seated.jpg';
+import { disclaimerAr, reelTopics, site, trustItems, visitChecklist } from '../data/site';
+import { services } from '../data/services';
+import { faqs } from '../data/faq';
+import { testimonials, testimonialsHeading, testimonialsSubheading } from '../data/testimonials';
+import { getArticles } from '../lib/articles';
+import { webPageSchema } from '../lib/schema';
+
+const articles = await getArticles();
+const featured = articles.filter((a) => a.data.featured).slice(0, 6);
+const liveArticles = articles.map((a) => a.id);
+const homeFaqs = faqs.slice(0, 5);
+
+const title = 'د. صبرين بدر الديب | استشاري النساء والتوليد في مدينة 15 مايو';
+const description =
+  'عيادة د. صبرين بدر الديب لأمراض النساء والتوليد في مدينة 15 مايو: متابعة الحمل والولادة، تأخر الإنجاب، وجراحات النساء. للحجز 01111808200.';
+const keywords =
+  'دكتورة نساء وتوليد 15 مايو, دكتورة نساء حلوان, متابعة حمل 15 مايو, أفضل دكتورة نساء وتوليد في 15 مايو, د. صبرين بدر الديب';
+
+const scope = [
+  { label: 'نساء', href: '/services/gynecology/' },
+  { label: 'توليد', href: '/services/delivery/' },
+  { label: 'تأخر الإنجاب', href: '/services/delayed-conception/' },
+  { label: 'جراحة', href: '/services/gynecologic-surgery/' },
+];
+---
+
+<Base
+  title={title}
+  fullTitle
+  description={description}
+  keywords={keywords}
+  schema={[webPageSchema(Astro.site!, { path: '/', name: title, description })]}
+>
+  <section class="hero">
+    <div class="hero__bg">
+      <Picture
+        src={clinicBg}
+        alt="خلفية هادئة بدرجات الأزرق والوردي"
+        formats={['avif', 'webp']}
+        widths={[640, 1024, 1600, 2400]}
+        sizes="100vw"
+        quality={60}
+        priority
+      />
+    </div>
+
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="hero__place">
+          <Icon name="location" />
+          <span>عيادة النساء والتوليد في {site.areaAr}</span>
+        </p>
+        <h1>
+          <span>{site.nameAr}</span>
+          <span class="hero__title">{site.titleAr}</span>
+        </h1>
+        <p class="hero__tagline">{site.taglineAr}</p>
+
+        <ul class="hero__scope" aria-label="تخصصات العيادة">
+          {
+            scope.map((item) => (
+              <li>
+                <a class="pill" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="btn-row hero__cta">
+          <a class="btn btn--primary" href={site.phone.href} data-track="call">
+            <Icon name="calendar" />
+            <span>احجزي موعدك</span>
+            <span class="ltr">{site.phone.local}</span>
+          </a>
+          <a class="btn btn--light" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+            <Icon name="whatsapp-chat" />
+            <span>واتساب</span>
+          </a>
+          <a class="btn btn--light" href="#contact" data-track="address">
+            <Icon name="location" />
+            <span>العنوان</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__figure">
+        <svg class="hero__ribbon" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ribbon-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="700">
+              <stop offset="0" stop-color="#EF4C87"></stop>
+              <stop offset="0.5" stop-color="#C77FD0"></stop>
+              <stop offset="1" stop-color="#3CA8FC"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            pathLength="1"
+            d="M468 58C300-22 44 66 62 250c16 152 366 92 482 222 78 88-22 208-204 218"
+            stroke="url(#ribbon-gradient)"
+            stroke-width="15"></path>
+          <path
+            pathLength="1"
+            d="M512 124C380 42 124 118 134 268c8 112 268 96 372 204"
+            stroke="url(#ribbon-gradient)"
+            stroke-width="4"
+            opacity=".7"></path>
+        </svg>
+        <Picture
+          src={cutout}
+          alt={`${site.nameAr}، ${site.titleAr}`}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[320, 480, 640, 832]}
+          sizes="(min-width: 52rem) 26rem, 74vw"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 46c240-46 480-46 720 0s480 46 720 0v34H0z" fill="#fff"></path>
+    </svg>
+  </section>
+
+  <section class="trust" aria-label="ليه د. صبرين">
+    <div class="container">
+      <ul class="trust__list">
+        {
+          trustItems.map((item) => (
+            <li class="trust__item">
+              <span class="trust__icon">
+                <Icon name={item.icon} />
+              </span>
+              <span class="trust__label">{item.label}</span>
+              <span class="trust__text">{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--blush" id="services">
+    <div class="container">
+      <div class="section__head">
+        <h2>خدمات العيادة</h2>
+        <p>
+          صحة الست محتاجة متابعة واهتمام في كل مرحلة، من مشاكل وأمراض النساء، لمتابعة الحمل والولادة،
+          وتأخر الإنجاب، وحتى الحالات اللي بتحتاج تدخل جراحي.
+        </p>
+      </div>
+      <div class="services-grid">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about__photo">
+        <Picture
+          src={seated}
+          alt="د. صبرين بدر الديب قاعدة وبتبتسم"
+          formats={['avif', 'webp']}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 52rem) 28rem, 22rem"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="about__text">
+        <h2>عن د. صبرين بدر الديب</h2>
+        <p class="about__role">{site.titleAr} في {site.areaAr}</p>
+        <p>
+          د. صبرين بدر الديب بتقدم رعاية متخصصة ومتابعة تناسب احتياجات كل حالة: أمراض النساء، متابعة
+          الحمل والولادة، تأخر الإنجاب، والحالات اللي بتحتاج تدخل جراحي.
+        </p>
+        <p>
+          كل حالة ليها ظروفها. عشان كده الزيارة بتبدأ بتقييم حالتك، وبعدها بتعرفي الخطوة المناسبة ليكي
+          من غير وعود مطلقة ومن غير قلق زيادة.
+        </p>
+        <p>
+          <a class="text-link" href="/about/">اعرفي أكتر عن د. صبرين</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky" id="when-to-visit">
+    <div class="container">
+      <div class="section__head">
+        <h2>إمتى تحجزي زيارة لدكتورة النساء؟</h2>
+        <p>
+          مش كل زيارة لازم تكون بسبب مشكلة كبيرة. المتابعة بتساعدك تطمني على صحتك وتكتشفي أي مشكلة
+          بدري، خصوصًا لو عندك:
+        </p>
+      </div>
+      <ul class="checklist">
+        {visitChecklist.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="btn-row section__foot">
+        <a class="btn btn--primary" href={site.phone.href} data-track="call">
+          <Icon name="calendar" />
+          <span>احجزي موعدك</span>
+        </a>
+        <a class="btn btn--light" href="/services/checkup/">عن الكشف والمتابعة الدورية</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section" id="library">
+        <div class="container">
+          <div class="section__head">
+            <h2>المكتبة الصحية</h2>
+            <p>إجابات هادية وواضحة على أسئلة بتشغل بال كل ست، من محتوى د. صبرين التوعوي.</p>
+          </div>
+          <div class="article-grid">
+            {featured.map((article) => (
+              <ArticleCard
+                slug={article.id}
+                title={article.data.title}
+                description={article.data.description}
+                category={article.data.category}
+              />
+            ))}
+          </div>
+          <div class="section__foot">
+            <a class="btn btn--light" href="/articles/">
+              كل مقالات المكتبة الصحية
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="videos" style="padding-top: 0">
+    <div class="container">
+      <div class="videos">
+        <div>
+          <h2>فيديوهات د. صبرين</h2>
+          <p>
+            فيديوهات قصيرة بتشرح فيها د. صبرين مواضيع بتتسأل عنها كتير. شوفيها على فيسبوك وإنستجرام.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--on-dark" href={site.social.facebookReels} rel="noopener">
+              شوفي الفيديوهات على فيسبوك
+            </a>
+            <a class="btn btn--on-dark" href={site.social.instagram} rel="noopener">
+              تابعينا على إنستجرام
+            </a>
+          </div>
+        </div>
+        <ul class="videos__topics" aria-label="من مواضيع الفيديوهات">
+          {reelTopics.map((topic) => <li>{topic}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    testimonials.length > 0 && (
+      <section class="section section--soft" id="testimonials">
+        <div class="container">
+          <div class="section__head">
+            <h2>{testimonialsHeading}</h2>
+            <p>{testimonialsSubheading}</p>
+          </div>
+          <div class="quotes">
+            {testimonials.map((t) => (
+              <figure class="quote">
+                <blockquote>
+                  <p>{t.quote}</p>
+                </blockquote>
+                {t.name && <figcaption>{t.name}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--blush" id="faq">
+    <div class="container narrow">
+      <div class="section__head">
+        <h2>أسئلة شائعة</h2>
+      </div>
+      <FaqList items={homeFaqs} linkArticles liveArticles={liveArticles} />
+      <p class="note">{disclaimerAr}</p>
+      <div class="section__foot">
+        <a class="btn btn--light" href="/faq/">كل الأسئلة الشائعة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section__head">
+        <h2>العنوان والحجز</h2>
+        <p>
+          العيادة في {site.areaAr}، وبتستقبل سيدات 15 مايو وحلوان وجنوب القاهرة. الحجز بمكالمة تليفون
+          أو رسالة واتساب.
+        </p>
+      </div>
+      <div class="contact">
+        <div class="contact__card">
+          <ContactInfo />
+        </div>
+        {
+          site.mapsEmbedUrl ? (
+            <div class="contact__map">
+              <iframe
+                src={site.mapsEmbedUrl}
+                title={`موقع ${site.clinicAr} على الخريطة`}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              />
+            </div>
+          ) : (
+            <div class="contact__panel">
+              <h3>احجزي موعدك مع د. صبرين</h3>
+              <p>اتصلي أو ابعتي رسالة واتساب، واعرفي المواعيد المتاحة.</p>
+              <div class="btn-row">
+                <a class="btn btn--on-dark" href={site.phone.href} data-track="call">
+                  <Icon name="phone" />
+                  <span>اتصلي بنا</span>
+                </a>
+                <a
+                  class="btn btn--outline-dark"
+                  href={site.whatsapp.href}
+                  rel="noopener"
+                  data-track="whatsapp"
+                >
+                  <Icon name="whatsapp-chat" />
+                  <span>واتساب</span>
+                </a>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>

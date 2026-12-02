@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema, ids, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'العنوان والحجز', path: '/contact/' },
+];
+
+const title = 'عنوان عيادة د. صبرين بدر الديب في مدينة 15 مايو والحجز';
+const description =
+  'عنوان عيادة د. صبرين بدر الديب: مدينة 15 مايو، مجاورة 3، كمبوند وسط البلد، عمارة C، الدور الثاني. للحجز اتصلي أو راسلينا واتساب على 01111808200.';
+
+const contactPage = {
+  ...webPageSchema(Astro.site!, { path: '/contact/', name: title, description, type: 'ContactPage' }),
+  mainEntity: { '@id': ids.physician(Astro.site!) },
+};
+---
+
+<Base
+  title={title}
+  fullTitle
+  description={description}
+  schema={[contactPage, breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>عنوان العيادة والحجز</h1>
+      <p class="lead">
+        {site.clinicAr} في {site.areaAr}، وبتستقبل سيدات 15 مايو وحلوان وجنوب القاهرة.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact">
+        <div class="contact__card">
+          <ContactInfo />
+        </div>
+
+        <div class="contact__panel">
+          <h2>الحجز بيتم إزاي؟</h2>
+          <p>اتصلي على رقم العيادة، أو ابعتي رسالة واتساب على نفس الرقم، واعرفي المواعيد المتاحة.</p>
+          <div class="btn-row">
+            <a class="btn btn--on-dark" href={site.phone.href} data-track="call">
+              <Icon name="phone" />
+              <span>اتصلي بنا</span>
+              <span class="ltr">{site.phone.local}</span>
+            </a>
+            <a class="btn btn--outline-dark" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+              <Icon name="whatsapp-chat" />
+              <span>واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {
+        site.mapsEmbedUrl && (
+          <div class="contact__map" style="margin-top: 2rem">
+            <iframe
+              src={site.mapsEmbedUrl}
+              title={`موقع ${site.clinicAr} على الخريطة`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            />
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>

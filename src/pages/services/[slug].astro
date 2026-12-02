@@ -1,0 +1,169 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import BookBand from '../../components/BookBand.astro';
+import Icon from '../../components/Icon.astro';
+import { services, type Service } from '../../data/services';
+import { faqsFor } from '../../data/faq';
+import { disclaimerAr, site } from '../../data/site';
+import { getArticles } from '../../lib/articles';
+import { breadcrumbSchema, serviceSchema, webPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const path = `/services/${service.slug}/`;
+const articles = await getArticles();
+const reading = service.articleSlugs
+  .map((slug) => articles.find((a) => a.id === slug))
+  .filter((a) => a !== undefined);
+const liveArticles = articles.map((a) => a.id);
+const relatedFaqs = faqsFor(service.slug);
+const otherServices = services.filter((s) => s.slug !== service.slug);
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'الخدمات', path: '/services/' },
+  { name: service.nameAr, path },
+];
+
+const schema = [
+  webPageSchema(Astro.site!, {
+    path,
+    name: service.metaTitle,
+    description: service.metaDescription,
+    type: 'MedicalWebPage',
+  }),
+  serviceSchema(Astro.site!, {
+    path,
+    name: service.nameAr,
+    alternateName: service.nameEn,
+    description: service.summary,
+  }),
+  breadcrumbSchema(Astro.site!, crumbs),
+];
+---
+
+<Base title={service.metaTitle} description={service.metaDescription} schema={schema}>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{service.nameAr}</h1>
+      <p class="lead">مع {site.nameAr}، {site.titleAr} في {site.areaAr}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container split">
+      <article class="prose">
+        {service.lead.map((paragraph) => <p>{paragraph}</p>)}
+
+        {
+          service.sections.map((section) => (
+            <>
+              <h2>{section.heading}</h2>
+              {section.paragraphs?.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.list && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {section.after && <p>{section.after}</p>}
+            </>
+          ))
+        }
+
+        <p><strong>{service.closing}</strong></p>
+        <p class="note">{disclaimerAr}</p>
+      </article>
+
+      <aside class="aside">
+        <div class="aside__art">
+          <Picture
+            src={service.image}
+            alt={service.imageAlt}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 640]}
+            sizes="20rem"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="aside__card">
+          <h2>احجزي موعدك</h2>
+          <p>الحجز بمكالمة تليفون أو رسالة واتساب.</p>
+          <a class="btn btn--primary" href={site.phone.href} data-track="call">
+            <Icon name="phone" />
+            <span>اتصلي بنا</span>
+            <span class="ltr">{site.phone.local}</span>
+          </a>
+          <a class="btn btn--light" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+            <Icon name="whatsapp-chat" />
+            <span>واتساب</span>
+          </a>
+        </div>
+
+        {
+          reading.length > 0 && (
+            <div class="aside__card">
+              <h2>اقري أكتر</h2>
+              <ul class="link-list">
+                {reading.map((article) => (
+                  <li>
+                    <a href={`/articles/${article.id}/`}>{article.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+
+  {
+    relatedFaqs.length > 0 && (
+      <section class="section section--blush">
+        <div class="container narrow">
+          <div class="section__head">
+            <h2>أسئلة شائعة عن {service.nameAr}</h2>
+          </div>
+          <FaqList items={relatedFaqs} linkArticles liveArticles={liveArticles} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <BookBand />
+      <div class="section__foot">
+        <h2 style="font-size: 1.3rem; margin-bottom: 1rem">خدمات تانية في العيادة</h2>
+        <ul class="hero__scope" style="margin-top: 0">
+          {
+            otherServices.map((other) => (
+              <li>
+                <a class="pill" href={`/services/${other.slug}/`}>
+                  {other.nameAr}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

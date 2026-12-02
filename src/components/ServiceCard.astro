@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import type { Service } from '../data/services';
+
+interface Props {
+  service: Service;
+  /** Heading level for the card title. */
+  level?: 'h2' | 'h3';
+}
+
+const { service, level: Heading = 'h3' } = Astro.props;
+---
+
+<a class="service-card" href={`/services/${service.slug}/`}>
+  <div class="service-card__art">
+    <Picture
+      src={service.image}
+      alt={service.imageAlt}
+      formats={['avif', 'webp']}
+      widths={[240, 400, 640, 800]}
+      sizes="(min-width: 62rem) 23rem, (min-width: 40rem) 46vw, 7.25rem"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="service-card__body">
+    <Heading>{service.nameAr}</Heading>
+    <p>{service.summary}</p>
+    <span class="service-card__more">تفاصيل الخدمة</span>
+  </div>
+</a>

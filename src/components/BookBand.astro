@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'احجزي موعدك مع د. صبرين',
+  text = 'الحجز بمكالمة تليفون أو رسالة واتساب على نفس الرقم.',
+} = Astro.props;
+---
+
+<div class="book-band">
+  <div>
+    <h2>{heading}</h2>
+    <p>{text}</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn--on-dark" href={site.phone.href} data-track="call">
+      <Icon name="phone" />
+      <span>اتصلي بنا</span>
+      <span class="ltr">{site.phone.local}</span>
+    </a>
+    <a class="btn btn--outline-dark" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+      <Icon name="whatsapp-chat" />
+      <span>واتساب</span>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,135 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import { categories } from '../../data/categories';
+import { faqsByIds } from '../../data/faq';
+import { getService } from '../../data/services';
+import { disclaimerAr, site } from '../../data/site';
+import { formatDate, getArticles } from '../../lib/articles';
+import { articleSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, articles },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  articles: CollectionEntry<'articles'>[];
+}
+
+const { article, articles } = Astro.props;
+const { Content } = await render(article);
+const { data } = article;
+const path = `/articles/${article.id}/`;
+const categoryName = categories[data.category];
+const service = getService(data.service);
+const relatedFaqs = faqsByIds(data.faq);
+const more = articles
+  .filter((a) => a.data.category === data.category && a.id !== article.id)
+  .slice(0, 6);
+const updated = data.updatedDate ?? data.pubDate;
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'المكتبة الصحية', path: '/articles/' },
+  { name: data.title, path },
+];
+
+const schema = [
+  articleSchema(Astro.site!, {
+    path,
+    title: data.title,
+    description: data.description,
+    section: categoryName,
+    published: data.pubDate,
+    modified: data.updatedDate,
+  }),
+  breadcrumbSchema(Astro.site!, crumbs),
+];
+---
+
+<Base title={data.title} description={data.description} ogType="article" schema={schema}>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{data.title}</h1>
+      <p class="byline">
+        <span>{categoryName}</span>
+        <span>من محتوى <a href="/about/">{site.nameAr}</a> التوعوي</span>
+        <span>آخر تحديث: <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></span>
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container split">
+      <article>
+        <div class="prose">
+          <Content />
+          <p class="note">{disclaimerAr}</p>
+        </div>
+
+        {
+          relatedFaqs.length > 0 && (
+            <div style="margin-top: 3rem; max-width: 42rem">
+              <h2 style="font-size: 1.4rem; margin-bottom: 1rem">أسئلة مرتبطة</h2>
+              <FaqList items={relatedFaqs} />
+            </div>
+          )
+        }
+      </article>
+
+      <aside class="aside">
+        <div class="aside__card">
+          <h2>احجزي موعدك مع د. صبرين</h2>
+          <p>كل حالة ليها ظروفها. الكشف هو اللي بيحدد الأنسب ليكي.</p>
+          <a class="btn btn--primary" href={site.phone.href} data-track="call">
+            <Icon name="phone" />
+            <span>اتصلي بنا</span>
+            <span class="ltr">{site.phone.local}</span>
+          </a>
+          <a class="btn btn--light" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+            <Icon name="whatsapp-chat" />
+            <span>واتساب</span>
+          </a>
+        </div>
+
+        {
+          service && (
+            <div class="aside__card">
+              <h2>الخدمة المرتبطة</h2>
+              <ul class="link-list">
+                <li>
+                  <a href={`/services/${service.slug}/`}>{service.nameAr}</a>
+                </li>
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          more.length > 0 && (
+            <div class="aside__card">
+              <h2>مقالات تانية عن {categoryName}</h2>
+              <ul class="link-list">
+                {more.map((other) => (
+                  <li>
+                    <a href={`/articles/${other.id}/`}>{other.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="الصفحة مش موجودة"
+  description="الصفحة اللي بتدوري عليها مش موجودة. ارجعي للرئيسية أو تواصلي مع عيادة د. صبرين بدر الديب."
+  noindex
+>
+  <section class="not-found">
+    <div class="container">
+      <h1>الصفحة دي مش موجودة</h1>
+      <p>ممكن يكون الرابط اتغير أو اتكتب غلط. تقدري ترجعي للرئيسية أو تتصلي بالعيادة مباشرة.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">الرجوع للرئيسية</a>
+        <a class="btn btn--light" href="/articles/">المكتبة الصحية</a>
+        <a class="btn btn--light" href={site.phone.href} data-track="call">
+          <Icon name="phone" />
+          <span>اتصلي بنا</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/logo/dr-sabrin-badr-logo-white.png';
+import { disclaimerAr, nav, site } from '../data/site';
+import { services } from '../data/services';
+
+const year = new Date().getFullYear();
+---
+
+<!-- The layered waves of the business card lead into the footer. -->
+<svg class="footer-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="footer-wave-gradient" x1="0" x2="1">
+      <stop offset="0" stop-color="#C1266D"></stop>
+      <stop offset="1" stop-color="#F547D1"></stop>
+    </linearGradient>
+  </defs>
+  <path d="M0 20c200 100 480 140 760 120-300 40-560 20-760-40z" fill="#4D8EE6" opacity=".85"></path>
+  <path d="M0 70C320 150 620 150 900 110s400-70 540-100v150H0z" fill="url(#footer-wave-gradient)"></path>
+  <path d="M0 96c280 70 620 52 900 22s400-38 540-30v72H0z" fill="#7C143F"></path>
+</svg>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Image
+          src={logoWhite}
+          alt="شعار د. صبرين بدر، نساء وتوليد"
+          width={144}
+          height={144}
+          densities={[1, 2]}
+          loading="lazy"
+        />
+        <p>{site.taglineAr}</p>
+        <p class="site-footer__en" lang="en" dir="ltr">
+          {site.nameEn}<br />{site.titleEn}
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-services">
+        <h2 id="footer-services">الخدمات</h2>
+        <ul>
+          {
+            services.map((s) => (
+              <li>
+                <a href={`/services/${s.slug}/`}>{s.nameAr}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-site">
+        <h2 id="footer-site">الموقع</h2>
+        <ul>
+          <li><a href="/">الرئيسية</a></li>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2>الحجز والعنوان</h2>
+        <ul>
+          <li>
+            اتصلي بنا:
+            <a class="ltr" href={site.phone.href} data-track="call">{site.phone.local}</a>
+          </li>
+          <li>
+            <a href={site.whatsapp.href} rel="noopener" data-track="whatsapp">راسلينا على واتساب</a>
+          </li>
+          <li><address>{site.address.ar}</address></li>
+          <li>
+            <a href={site.social.facebook} rel="noopener me">فيسبوك</a>
+            {' · '}
+            <a href={site.social.instagram} rel="noopener me">إنستجرام</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>{disclaimerAr} في الحالات الطارئة توجهي لأقرب مستشفى.</p>
+      <p>
+        © {year}
+        {site.clinicAr}. جميع الحقوق محفوظة.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import BookBand from '../../components/BookBand.astro';
+import { categories, categoryIntro, type Category } from '../../data/categories';
+import { disclaimerAr } from '../../data/site';
+import { getArticles } from '../../lib/articles';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'المكتبة الصحية', path: '/articles/' },
+];
+
+const articles = await getArticles();
+const groups = (Object.keys(categories) as Category[])
+  .map((key) => ({
+    key,
+    name: categories[key],
+    intro: categoryIntro[key],
+    items: articles.filter((a) => a.data.category === key),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const title = 'المكتبة الصحية: الحمل، الولادة وصحة المرأة';
+const description =
+  'مقالات توعوية من د. صبرين بدر الديب عن الحمل والولادة وأمراض النساء: سكر الحمل، تسمم الحمل، تكيس المبايض، الورم الليفي، حمض الفوليك وغيرها.';
+
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: articles.map((article, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: article.data.title,
+    url: new URL(`/articles/${article.id}/`, Astro.site).href,
+  })),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webPageSchema(Astro.site!, { path: '/articles/', name: title, description, type: 'CollectionPage' }),
+    itemList,
+    breadcrumbSchema(Astro.site!, crumbs),
+  ]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>المكتبة الصحية</h1>
+      <p class="lead">
+        معلومات هادية وواضحة عن الحمل والولادة وصحة المرأة، من محتوى د. صبرين بدر الديب التوعوي.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <nav class="cat-nav" aria-label="أقسام المكتبة">
+        {
+          groups.map((group) => (
+            <a class="pill" href={`#${group.key}`}>
+              {group.name}
+            </a>
+          ))
+        }
+      </nav>
+
+      {
+        groups.map((group) => (
+          <div class="cat-block" id={group.key}>
+            <div class="section__head" style="margin-bottom: 1.5rem">
+              <h2 style="margin-bottom: 0">{group.name}</h2>
+              <p>{group.intro}</p>
+            </div>
+            <div class="article-grid">
+              {group.items.map((article) => (
+                <ArticleCard
+                  slug={article.id}
+                  title={article.data.title}
+                  description={article.data.description}
+                  category={article.data.category}
+                  showCategory={false}
+                />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      <p class="note">{disclaimerAr}</p>
+
+      <div class="section__foot">
+        <BookBand />
+      </div>
+    </div>
+  </section>
+</Base>

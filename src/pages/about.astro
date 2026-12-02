@@ -1,0 +1,114 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BookBand from '../components/BookBand.astro';
+import whiteCoat from '../assets/doctor/dr-sabrin-badr-aldeeb-white-coat.jpg';
+import { services } from '../data/services';
+import { site } from '../data/site';
+import { breadcrumbSchema, ids, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'عن الدكتورة', path: '/about/' },
+];
+
+const title = 'عن د. صبرين بدر الديب، استشاري النساء والتوليد';
+const description =
+  'تعرفي على د. صبرين بدر الديب، استشاري النساء والتوليد في مدينة 15 مايو: رعاية واهتمام بصحة المرأة في كل مرحلة من حياتها، ومتابعة تناسب كل حالة.';
+
+const aboutPage = {
+  ...webPageSchema(Astro.site!, { path: '/about/', name: title, description, type: 'AboutPage' }),
+  mainEntity: { '@id': ids.physician(Astro.site!) },
+};
+---
+
+<Base
+  title={title}
+  fullTitle
+  description={description}
+  schema={[aboutPage, breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>عن {site.nameAr}</h1>
+      <p class="lead">{site.titleAr} في {site.areaAr}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container about">
+      <div class="about__photo">
+        <Picture
+          src={whiteCoat}
+          alt="د. صبرين بدر الديب واقفة وبتبتسم"
+          formats={['avif', 'webp']}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 52rem) 28rem, 22rem"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <div class="prose">
+        <p class="lead">{site.taglineAr}.</p>
+        <p>
+          صحة الست محتاجة متابعة واهتمام في كل مرحلة، من مشاكل وأمراض النساء، لمتابعة الحمل والولادة،
+          وتأخر الإنجاب، وحتى الحالات اللي بتحتاج تدخل جراحي.
+        </p>
+        <p>
+          د. صبرين بدر الديب، {site.titleAr}، بتقدم رعاية متخصصة ومتابعة تناسب احتياجات كل حالة في
+          عيادتها في {site.areaAr}.
+        </p>
+
+        {site.bioAr.map((paragraph) => <p>{paragraph}</p>)}
+
+        {
+          site.credentialsAr.length > 0 && (
+            <>
+              <h2>المؤهلات والخبرات</h2>
+              <ul>
+                {site.credentialsAr.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+
+        <h2>كل حالة ليها ظروفها</h2>
+        <p>
+          مفيش إجابة واحدة تناسب كل الستات. طريقة الولادة، علاج الورم الليفي، أو الخطوة المناسبة مع
+          تأخر الحمل، كلها قرارات بتتحدد بعد تقييم حالتك إنتِ.
+        </p>
+        <p>عشان كده التشخيص والمتابعة المنتظمة أهم من القلق، وأهم من تجارب الناس التانية.</p>
+
+        <h2>التخصصات</h2>
+        <ul>
+          {
+            services.map((service) => (
+              <li>
+                <a href={`/services/${service.slug}/`}>{service.nameAr}</a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2>محتوى توعوي بلغة بسيطة</h2>
+        <p>
+          د. صبرين بتشارك معلومات عن الحمل والولادة وصحة المرأة على
+          <a href={site.social.facebook} rel="noopener me">فيسبوك</a>
+          و<a href={site.social.instagram} rel="noopener me">إنستجرام</a>، وتقدري تقريها هنا كمان في
+          <a href="/articles/">المكتبة الصحية</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <BookBand />
+    </div>
+  </section>
+</Base>

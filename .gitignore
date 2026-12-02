@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment and local tooling
+.env
+.env.*
+.wrangler/
+.dev.vars
+.claude/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Internal, not for a public repository:
+# the working brief (open questions, unapproved patient quotes) and the raw
+# brand folder (print sources, social designs, patient-comment screenshots).
+# The assets the site actually uses are copied into src/assets and public.
+DR-SABRINE-WEBSITE-DATA.md
+brand style/

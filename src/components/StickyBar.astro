@@ -1,0 +1,23 @@
+---
+// Mobile only. Most visitors arrive from Facebook and Instagram on a phone,
+// so calling, WhatsApp and the address stay one tap away on every page.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const addressHref = site.mapsUrl || '/contact/#address';
+---
+
+<nav class="sticky-bar" aria-label="حجز سريع">
+  <a class="btn btn--primary" href={site.phone.href} data-track="call">
+    <Icon name="phone" />
+    <span>اتصلي بنا</span>
+  </a>
+  <a class="btn btn--light" href={site.whatsapp.href} rel="noopener" data-track="whatsapp">
+    <Icon name="whatsapp-chat" />
+    <span>واتساب</span>
+  </a>
+  <a class="btn btn--light" href={addressHref} data-track="address">
+    <Icon name="location" />
+    <span>العنوان</span>
+  </a>
+</nav>

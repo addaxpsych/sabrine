@@ -1,0 +1,79 @@
+---
+// Phone, WhatsApp, address and social links. Hours, email and the map link
+// appear only once they are filled in src/data/site.ts.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<ul class="contact__list">
+  <li class="contact__item">
+    <span class="contact__icon"><Icon name="phone" /></span>
+    <span class="contact__label">اتصلي بنا للحجز والاستفسار</span>
+    <span class="contact__value">
+      <a class="contact__phone ltr" href={site.phone.href} data-track="call">{site.phone.local}</a>
+    </span>
+  </li>
+
+  <li class="contact__item">
+    <span class="contact__icon"><Icon name="whatsapp-chat" /></span>
+    <span class="contact__label">واتساب</span>
+    <span class="contact__value">
+      <a href={site.whatsapp.href} rel="noopener" data-track="whatsapp">ابعتي رسالة على نفس الرقم</a>
+    </span>
+  </li>
+
+  <li class="contact__item" id="address">
+    <span class="contact__icon"><Icon name="location" /></span>
+    <span class="contact__label">العنوان</span>
+    <span class="contact__value">
+      <address style="font-style: normal">{site.address.ar}</address>
+      {
+        site.mapsUrl && (
+          <a href={site.mapsUrl} rel="noopener" data-track="address">
+            افتحي العنوان على الخريطة
+          </a>
+        )
+      }
+    </span>
+  </li>
+
+  {
+    site.hours.length > 0 && (
+      <li class="contact__item">
+        <span class="contact__icon">
+          <Icon name="clock" />
+        </span>
+        <span class="contact__label">مواعيد العيادة</span>
+        <span class="contact__value">
+          {site.hours.map((h) => (
+            <span style="display: block">
+              {h.labelAr}: <span class="ltr">{h.opens}</span> إلى <span class="ltr">{h.closes}</span>
+            </span>
+          ))}
+        </span>
+      </li>
+    )
+  }
+
+  {
+    site.email && (
+      <li class="contact__item">
+        <span class="contact__icon">
+          <Icon name="calendar" />
+        </span>
+        <span class="contact__label">البريد الإلكتروني</span>
+        <span class="contact__value">
+          <a class="ltr" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </span>
+      </li>
+    )
+  }
+</ul>
+
+<p style="margin-top: 1.6rem; font-weight: 600; color: var(--navy-700)">تابعي د. صبرين</p>
+<div class="social-links" style="margin-top: 0.6rem">
+  <a class="pill" href={site.social.facebook} rel="noopener me">فيسبوك</a>
+  <a class="pill" href={site.social.instagram} rel="noopener me">إنستجرام</a>
+</div>
