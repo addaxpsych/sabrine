@@ -1,22 +1,27 @@
-# Dr. Sabrin Badr Aldeeb — website
+# Dr. Sabrin Badr Aldeeb website
 
 Website for Dr. Sabrin Badr Aldeeb (د. صبرين بدر الديب), Consultant of Obstetrics & Gynecology, 15th of May City, Cairo.
 
-Arabic, right-to-left, mobile first. Built with [Astro](https://astro.build) as a fully static site and hosted on Cloudflare.
+Live at https://dr-sabrin.pages.dev
+
+Arabic, right-to-left, mobile first. Built with [Astro](https://astro.build) as a fully static site and hosted on Cloudflare Pages.
 
 ## Run it
 
-Needs Node 22.12 or newer.
+Needs Node 22.23.4 or newer (24 recommended; Cloudflare builds with the version in `.node-version`).
 
 ```bash
 npm install
 npm run dev        # local preview at http://localhost:4321
 npm run build      # production build into ./dist
 npm run check      # SEO and content checks on the build
-npm run deploy     # build, then publish to Cloudflare
 ```
 
-`npm run deploy` needs a one-time `npx wrangler login`.
+## Deploying
+
+The Cloudflare Pages project `dr-sabrin` is connected to this repository. Every push to `main` builds and publishes the site. Other branches get their own preview address.
+
+Build command `npm run build`, output folder `dist`.
 
 ## Where things live
 
@@ -77,4 +82,4 @@ Article text. Use `##` for section headings.
 
 Each page has its own title, description, canonical URL and Open Graph tags. Structured data covers the practice (`Physician`), every service, every article, breadcrumbs and the FAQ page. `sitemap-index.xml`, `robots.txt` and `llms.txt` are generated at build time. Images are served as AVIF and WebP at several sizes with explicit dimensions, the font is self-hosted, and the pages ship no JavaScript.
 
-`npm run check` fails the build if a page is missing any of these, has a broken internal link, or breaks a content rule above.
+`npm run check` reads the built site and reports an error if a page is missing any of these, has a broken internal link, or breaks a content rule above. Run it before pushing.

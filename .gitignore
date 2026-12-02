@@ -26,3 +26,6 @@ Thumbs.db
 # The assets the site actually uses are copied into src/assets and public.
 DR-SABRINE-WEBSITE-DATA.md
 brand style/
+
+# local agent tooling
+.claude-flow/
